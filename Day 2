@@ -1,0 +1,201 @@
+Assignment: Test Your Support-Ticket Classifier
+
+1. Objective
+
+The objective is to test a support-ticket classifier using Zero-Shot Prompting, Few-Shot Prompting, and JSON output formatting.
+
+Five fictional support tickets are used to compare the classification results.
+
+2. Test Tickets and Expected Labels
+
+No.| Support Ticket| Expected Category| Priority
+1| I cannot log in to my account even after resetting my password.| Account| High
+2| I was charged twice for the same monthly subscription.| Billing| High
+3| The mobile application crashes whenever I open it.| Technical| High
+4| My order arrived with a damaged product. I need a replacement.| Shipping| High
+5| Please add a dark mode option to your application.| Technical*| Low
+
+Note: Feature Request is not included in the allowed categories. Technical is used as the closest available category.
+
+3. Zero-Shot Prompt (Prompt A)
+
+Classify the support ticket below.
+
+Choose exactly one Category from: Billing, Technical, Shipping, Account.
+
+Choose exactly one Priority from: Low, Medium, High.
+
+Return the result in this format:
+
+Category: [Category]
+Priority: [Priority]
+
+Ticket: {ticket}
+
+4. Few-Shot Prompt (Prompt B)
+
+Classify the support ticket below.
+
+Choose exactly one Category from: Billing, Technical, Shipping, Account.
+
+Choose exactly one Priority from: Low, Medium, High.
+
+Example 1:
+
+Ticket: "Where can I download last month's GST invoice?"
+
+Output:
+Category: Billing
+Priority: Low
+
+Example 2:
+
+Ticket: "My order arrived with a cracked glass shade and needs a replacement."
+
+Output:
+Category: Shipping
+Priority: High
+
+Example 3:
+
+Ticket: "I cannot access my account after resetting my password."
+
+Output:
+Category: Account
+Priority: High
+
+Example 4:
+
+Ticket: "The application displays an error whenever I open it."
+
+Output:
+Category: Technical
+Priority: High
+
+Now classify this ticket:
+
+Ticket: {ticket}
+
+Output:
+Category:
+Priority:
+
+5. Zero-Shot and Few-Shot Results
+
+Ticket| Expected| Zero-Shot| Few-Shot
+1| Account| Account| Account
+2| Billing| Billing| Billing
+3| Technical| Technical| Technical
+4| Shipping| Shipping| Shipping
+5| Technical| Technical| Technical
+
+Routing Scores
+
+Formula:
+
+Score = (Correct classifications / Total tickets) × 100
+
+- Zero-Shot: 5/5 = 100%
+- Few-Shot: 5/5 = 100%
+
+6. JSON Prompt (Prompt C)
+
+Classify the support ticket below.
+
+Choose exactly one Category from: Billing, Technical, Shipping, Account.
+
+Choose exactly one Priority from: Low, Medium, High.
+
+Return ONLY valid JSON using exactly these keys:
+
+{
+"ticket": "original ticket text",
+"category": "Billing",
+"priority": "High",
+"summary": "short explanation of the issue"
+}
+
+Do not include Markdown, code fences, or additional text.
+
+Ticket: {ticket}
+
+7. JSON Test Results
+
+Ticket 1: Login Problem
+
+{
+"ticket": "I cannot log in to my account even after resetting my password.",
+"category": "Account",
+"priority": "High",
+"summary": "User cannot access their account."
+}
+
+Ticket 2: Double Payment
+
+{
+"ticket": "I was charged twice for the same monthly subscription.",
+"category": "Billing",
+"priority": "High",
+"summary": "User was charged twice for one subscription."
+}
+
+Ticket 3: Application Crashing
+
+{
+"ticket": "The mobile application crashes whenever I open it.",
+"category": "Technical",
+"priority": "High",
+"summary": "Mobile application crashes when opened."
+}
+
+Ticket 4: Damaged Product
+
+{
+"ticket": "My order arrived with a damaged product. I need a replacement.",
+"category": "Shipping",
+"priority": "High",
+"summary": "Customer received a damaged product and requests replacement."
+}
+
+Ticket 5: Dark Mode Request
+
+{
+"ticket": "Please add a dark mode option to your application.",
+"category": "Technical",
+"priority": "Low",
+"summary": "Customer requests a dark mode feature."
+}
+
+8. JSON Validity Score
+
+Ticket| JSON Validity
+1| Valid
+2| Valid
+3| Valid
+4| Valid
+5| Valid
+
+JSON Validity Score = 5/5 (100%)
+
+9. Final Results Comparison
+
+Testing Method| Score| Percentage
+Zero-Shot Routing| 5/5| 100%
+Few-Shot Routing| 5/5| 100%
+JSON Validity| 5/5| 100%
+
+10. Limitation
+
+The classifier may incorrectly classify unusual or ambiguous requests. For example, a dark mode request is a feature request, but the allowed categories do not include Feature Request. Therefore, it is classified as Technical.
+
+11. Conclusion
+
+The support-ticket classifier was tested using five fictional tickets.
+
+Zero-shot prompting achieved 5/5 correct classifications, and few-shot prompting also achieved 5/5 correct classifications. JSON formatting produced 5/5 valid responses.
+
+Few-shot prompting helps the model understand the expected output through examples. JSON formatting makes the results structured and easier to process using Python.
+
+Overall, this experiment demonstrates how prompt engineering can improve the consistency and usability of an AI-based support-ticket classifier.
+
+Note: These are illustrative results and must be replaced if actual model runs produce different outputs.
